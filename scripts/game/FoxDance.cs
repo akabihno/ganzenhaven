@@ -24,13 +24,20 @@ public partial class FoxDance : Control
 	[Export] public float FoxScale { get; set; } = 0.65f;
 	/// <summary>Radius of the dancing ring, metres (the stone circle is 4).</summary>
 	[Export] public float Radius { get; set; } = 2.5f;
-	/// <summary>How fast the ring turns, metres per second along it.</summary>
-	[Export] public float StepSpeed { get; set; } = 0.15f;
 	/// <summary>"SideStep" (upright) or "CrouchStep" (creeping).</summary>
 	[Export] public string Step { get; set; } = "CrouchStep";
+	/// <summary>How fast they step (1 = the animation's own pace). The ring turns just as fast
+	/// as their feet carry them, so the feet stay put on the ground while they're down.</summary>
+	[Export] public float AnimationSpeed { get; set; } = 0.4f;
+	/// <summary>How far round the ring one fox's step lags behind the next one's, as a part of a
+	/// step: a slow wave runs round the ring instead of everyone stepping at once.</summary>
+	[Export] public float StepWave { get; set; } = 0.27f;
 
 	[Export] public int FireflyCount { get; set; } = 70;
-	[Export] public float AnimationSpeed { get; set; } = 0.55f;
+
+	// How far the crouching step carries a full-size fox per second of animation (its feet
+	// slide back this fast while planted, in the in-place clip).
+	private const float StrideSpeed = 1.40f;
 
 	// The camera that matches the painting of the oak (fitted to the stone circle): 35° field
 	// of view, 2.95 m up, turned 10.6° left, the ring's centre 19 m ahead.
@@ -168,11 +175,12 @@ public partial class FoxDance : Control
 			};
 
 			var anim = fox.Player.GetAnimation(Step) ?? fox.Player.GetAnimation(fox.Player.GetAnimationList()[0]);
-			anim.LoopMode = Godot.Animation.LoopModeEnum.Linear;
+			if (i == 0)
+				Smooth(anim);
 			fox.Player.CallbackModeProcess = AnimationMixer.AnimationCallbackModeProcess.Manual;
 			fox.Player.Play(fox.Player.HasAnimation(Step) ? Step : fox.Player.GetAnimationList()[0]);
-			// All in step, as in a ring dance, give or take a hair.
-			fox.Player.Seek(i * 0.03, true);
+			// Each a little behind the one before: the steps ripple round the ring.
+			fox.Player.Seek(Mathf.PosMod(i * StepWave, 1f) * anim.Length, true);
 			_foxes.Add(fox);
 		}
 		Place(0f);
@@ -241,10 +249,12 @@ public partial class FoxDance : Control
 			return;
 		float dt = (float)delta;
 		_time += dt;
-		Place(_direction * StepSpeed / Radius * dt);
+		// The tempo drifts, slower and quicker, so the steps never settle into a beat you can count.
+		float pace = AnimationSpeed * (1f + 0.14f * Mathf.Sin(_time * 0.19f) + 0.06f * Mathf.Sin(_time * 0.47f + 1.3f));
+		Place(_direction * StrideSpeed * FoxScale * pace / Radius * dt);
 		foreach (var fox in _foxes)
 		{
-			fox.Player.Advance(dt * AnimationSpeed);
+			fox.Player.Advance(dt * pace);
 			HoldHands(fox);
 			SwayTail(fox);
 		}
@@ -322,6 +332,21 @@ public partial class FoxDance : Control
 			uint layer = position.Z < Centre.Z ? BehindLayer : InFrontLayer;
 			foreach (var mesh in fox.Meshes)
 				mesh.Layers = layer;
+		}
+	}
+
+	/// <summary>
+	/// The clip loops (it is shared by all the foxes, so this is done once) and is played with
+	/// cubic interpolation: at a slow pace, straight lines between its keys would show as small
+	/// jolts at every key and at the wrap.
+	/// </summary>
+	private static void Smooth(Godot.Animation anim)
+	{
+		anim.LoopMode = Godot.Animation.LoopModeEnum.Linear;
+		for (int t = 0; t < anim.GetTrackCount(); t++)
+		{
+			anim.TrackSetInterpolationType(t, Godot.Animation.InterpolationType.Cubic);
+			anim.TrackSetInterpolationLoopWrap(t, true);
 		}
 	}
 

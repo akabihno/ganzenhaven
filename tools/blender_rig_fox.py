@@ -4,7 +4,8 @@ Input, in assets/models/fox/source/ (from tools/meshy_rig.py; not in git, Godot 
 rigged.glb (Meshy humanoid rig) and the in-place side-step animations anim_694.glb
 ("Walk Left") and anim_617.glb ("Cautious Crouch Walk Left").
 Adds a four-bone tail chain (Tail1..Tail4, under Hips) and skins the tail to it, blending into
-the hips at the root; keeps both animations as actions SideStep and CrouchStep; shrinks the
+the hips at the root; keeps both animations as actions SideStep and CrouchStep and smooths
+their loop seam (Meshy's clips jerk the leading leg where they wrap round); shrinks the
 textures; writes assets/models/fox/fox.glb. The game sways the tail and holds the arms out in
 code (FoxDance.cs).
 """
@@ -95,6 +96,51 @@ for fname, action_name in (("anim_694.glb", "SideStep"), ("anim_617.glb", "Crouc
     act.use_fake_user = True
     for o in new:
         bpy.data.objects.remove(o, do_unlink=True)
+
+def smooth_loop(action, seam_sigma=2.2, seam_reach=4.0, everywhere_sigma=0.6):
+    """Treats the clip as a cycle (its last key repeats the first) and smooths it: lightly
+    everywhere, strongly around the wrap, so the motion runs on through the seam without a
+    kick. Quaternions are kept in one hemisphere, smoothed per component and renormalised."""
+    def cyclic_gauss(v, sigma):
+        n = len(v)
+        k = np.arange(-int(3 * sigma) - 1, int(3 * sigma) + 2)
+        w = np.exp(-0.5 * (k / sigma) ** 2)
+        w /= w.sum()
+        return sum(wi * np.roll(v, -ki, axis=0) for ki, wi in zip(k, w))
+
+    channels = {}
+    for fc in action.fcurves:
+        channels.setdefault(fc.data_path, {})[fc.array_index] = fc
+    for path, comps in channels.items():
+        curves = [comps[i] for i in sorted(comps)]
+        if any(len(c.keyframe_points) != len(curves[0].keyframe_points) for c in curves):
+            continue
+        n = len(curves[0].keyframe_points) - 1          # unique frames; key n repeats key 0
+        if n < 8:
+            continue
+        v = np.array([[c.keyframe_points[i].co[1] for c in curves] for i in range(n)])
+        quat = path.endswith("rotation_quaternion")
+        if quat:
+            for i in range(1, n):
+                if np.dot(v[i], v[i - 1]) < 0:
+                    v[i] = -v[i]
+            if np.dot(v[0], v[n - 1]) < 0:            # the clip flips sign across the wrap
+                continue
+        d = np.minimum(np.arange(n), n - np.arange(n))   # frames from the seam
+        w = np.exp(-0.5 * (d / seam_reach) ** 2)[:, None]
+        out = (1 - w) * cyclic_gauss(v, everywhere_sigma) + w * cyclic_gauss(v, seam_sigma)
+        if quat:
+            out /= np.linalg.norm(out, axis=1, keepdims=True)
+        out = np.vstack([out, out[:1]])
+        for j, c in enumerate(curves):
+            for i, kp in enumerate(c.keyframe_points):
+                kp.co[1] = out[i, j]
+                kp.handle_left[1] = kp.handle_right[1] = out[i, j]
+            c.update()
+
+for name in ("SideStep", "CrouchStep"):
+    smooth_loop(bpy.data.actions[name])
+
 arm.animation_data_create()
 for name in ("SideStep", "CrouchStep"):
     track = arm.animation_data.nla_tracks.new()
