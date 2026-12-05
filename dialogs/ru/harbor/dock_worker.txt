@@ -1,14 +1,28 @@
 @show dock_worker
 @if tavern_keeper_dead
-  Грузчик: [заглушка — после смерти трактирщика]
-@elif journal:collect_debt and !inn_known
-  Грузчик: Начальник.
-  * По книге ты должен два гульдена за «Звалув».
-    Грузчик: _Я_ должен? Я его треску таскал, только и всего.
-    Грузчик: Это капитан Вос тебе должен. Сидит на постоялом дворе с тех пор, как пришвартовались.
-    $set inn_known
-    $journal find_captain
-@elif journal:collect_debt
-  Грузчик: Капитан Вос. Постоялый двор. За его рыбу я платить не буду.
+  @if cargo_worker_told
+    Грузчик: Ты показал мне записку. Всё думаю, надо было пойти с тобой.
+  @elif cargo_worker_heard
+    Грузчик: Я нёс тот свёрток, а теперь его нет. Надо было спросить, что внутри.
+  @else
+    Грузчик: [заглушка — после смерти трактирщика]
 @else
-  Грузчик: [заглушка — до]
+  @if cargo_ledger_checked and !cargo_worker_heard
+    @call harbor/cargo_worker
+  @elif cargo_tell_worker and !cargo_worker_told
+    @call harbor/cargo_warning
+  @elif cargo_worker_told
+    Грузчик: Отнеси предупреждение Трактирщику.
+  @if journal:collect_debt and !journal:find_captain and !done:find_captain
+    Грузчик: Начальник.
+    * По книге ты должен два гульдена за «Звалув».
+      Грузчик: _Я_ должен? Я его треску таскал, только и всего.
+      Грузчик: Это капитан Вос тебе должен. Сидит на постоялом дворе с тех пор, как пришвартовались.
+      $set inn_known
+      $journal find_captain
+  @elif journal:collect_debt
+    Грузчик: Капитан Вос. Постоялый двор. За его рыбу я платить не буду.
+  @elif !cargo_worker_heard
+    Грузчик: [заглушка — до]
+  @elif !cargo_worker_told
+    Грузчик: Так и не нашлось в книге графы для «не груза»?

@@ -1,4 +1,6 @@
 @show captain
+@if cargo_worker_heard and !cargo_vos_heard and !tavern_keeper_dead
+  @call inn/cargo_captain
 @if done:collect_debt
   Капитан Вос: Уплачено сполна, начальник. Дай человеку выпить.
 @elif journal:collect_debt

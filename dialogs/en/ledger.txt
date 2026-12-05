@@ -13,12 +13,15 @@ Grey Goose, smack | the Fisherman | here | the beach
 
 == Cargo
 Ship | Goods | Amount
-Zwaluw | stockfish | 40 bundles
+Zwaluw | stockfish | 40 bundles -> ledger/cargo_check @if cargo_started and !cargo_ledger_checked and !tavern_keeper_dead
+Zwaluw | stockfish | 40 bundles @if !cargo_started or cargo_ledger_checked or tavern_keeper_dead
 Sint Pieter | salt | 12 lasts
 Sint Pieter | beeswax | 9 barrels
 Margriet | Flemish cloth | 30 bales
 Margriet | Rhenish wine | 6 tuns
 Grey Goose | fish | none (they look at him)
+Zwaluw | note to record | pending -> ledger/cargo_note @if cargo_private and !cargo_recorded and !tavern_keeper_dead
+Zwaluw | torn ribbon and warning | recorded privately -> ledger/cargo_record @if cargo_recorded
 
 == Dues received
 Who | For | Paid

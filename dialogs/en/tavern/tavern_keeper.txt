@@ -1,7 +1,9 @@
 # He is only in the tavern before his death (TavernKeeper spot: HideIf = "tavern_keeper_dead").
-# His death itself is yours to script: somewhere, "$set tavern_keeper_dead" starts the second act.
 # A pint cost a stuiver or so (20 stuivers to the gulden); he charges the harbour two.
 @show tavern_keeper
+@if cargo_warn_ready and !tavern_keeper_dead
+  @call tavern/cargo_warning
+  @end
 @if keeper_at_counter
   Tavern Keeper: Another pint, Harbourmaster? Same price as the first.
 @else

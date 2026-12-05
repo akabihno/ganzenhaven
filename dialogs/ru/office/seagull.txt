@@ -2,7 +2,7 @@
 @if tavern_keeper_dead
   Чайка: [заглушка — после смерти трактирщика]
 @elif seagull_fed
-  Чайка: Я перевариваю. Зайди позже.
+  @call office/unwritten_cargo
 @elif item:fish
   Чайка [tilt]: Это... рыба?
   * Это Вам, сударыня.
@@ -12,7 +12,7 @@
     Чайка в три глотка, с головы, проглатывает треску и выглядит почти благодарной.
     $journal done find_fish
     $set seagull_fed
-    # Следующая сцена начинается с флага seagull_fed.
+    @call office/unwritten_cargo
 @else
   Чайка: Ну вот, опять этот сочувственный наклон головы.
   * Жрать хочешь?

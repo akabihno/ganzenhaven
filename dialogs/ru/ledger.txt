@@ -13,12 +13,15 @@
 
 == Грузы
 Судно | Товар | Количество
-«Звалув» | треска сушёная | 40 вязанок
+«Звалув» | треска сушёная | 40 вязанок -> ledger/cargo_check @if cargo_started and !cargo_ledger_checked and !tavern_keeper_dead
+«Звалув» | треска сушёная | 40 вязанок @if !cargo_started or cargo_ledger_checked or tavern_keeper_dead
 «Синт-Питер» | соль | 12 ластов
 «Синт-Питер» | воск | 9 бочек
 «Маргрит» | фламандское сукно | 30 тюков
 «Маргрит» | рейнское вино | 6 бочек
 «Серый гусь» | рыба | нет (смотрит на него)
+«Звалув» | записать находку | не записана -> ledger/cargo_note @if cargo_private and !cargo_recorded and !tavern_keeper_dead
+«Звалув» | лента и предупреждение | записано лично -> ledger/cargo_record @if cargo_recorded
 
 == Получено
 Кто | За что | Уплачено

@@ -1,0 +1,8 @@
+Harbourmaster: I found this under a stone at the oak, with a torn red ribbon.
+Harbourmaster: “When the bell rings, do not let him answer.”
+Dock Worker: I don't know whose writing that is. Or which bell.
+Dock Worker: Take it to the Keeper. I'll remember what you showed me.
+$set cargo_worker_told
+$set cargo_warn_ready
+$journal done cargo_report_worker
+$journal cargo_warn_keeper

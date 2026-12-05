@@ -1,0 +1,7 @@
+You enter the torn red ribbon and the warning in the ledger, without guessing who wrote it or which bell it means.
+\“When the bell rings, do not let him answer.”
+You close the book. The Tavern Keeper needs to hear this from you.
+$set cargo_recorded
+$set cargo_warn_ready
+$journal done cargo_record_note
+$journal cargo_warn_keeper

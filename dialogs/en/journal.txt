@@ -7,3 +7,12 @@ find_fish: Find fish
 collect_debt: Collect two guldens owed for the Zwaluw
   find_captain: Captain Vos is drinking at the Inn
 get_drink: Get a drink at the tavern
+unwritten_cargo: Find out what was delivered to the Tavern Keeper
+  cargo_check_ledger: Check the Zwaluw's cargo in the harbour ledger
+  cargo_ask_worker: Ask the Dock Worker about the missing delivery
+  cargo_ask_vos: Ask Captain Vos about the unmarked bundle at the Inn
+  cargo_oak: Follow the ribbon to the Strange Oak
+  cargo_stones: Search the stones by the oak
+  cargo_report_worker: Show the Dock Worker the note and ribbon
+  cargo_record_note: Record the note and ribbon in the harbour ledger
+  cargo_warn_keeper: Warn the Tavern Keeper

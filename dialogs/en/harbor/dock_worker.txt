@@ -1,14 +1,28 @@
 @show dock_worker
 @if tavern_keeper_dead
-  Dock Worker: [placeholder — after the Tavern Keeper's death]
-@elif journal:collect_debt and !inn_known
-  Dock Worker: Harbourmaster.
-  * The ledger says you owe two guldens for the Zwaluw.
-    Dock Worker: _I_ owe? I carried the man's stockfish, that's all I did.
-    Dock Worker: It's Captain Vos who owes you. He's been sitting in the Inn since they tied up.
-    $set inn_known
-    $journal find_captain
-@elif journal:collect_debt
-  Dock Worker: Captain Vos. The Inn. I'm not paying for his fish.
+  @if cargo_worker_told
+    Dock Worker: You showed me that warning. I keep thinking I should have gone with you.
+  @elif cargo_worker_heard
+    Dock Worker: I carried that bundle, and now he's gone. I wish I'd asked what was in it.
+  @else
+    Dock Worker: [placeholder — after the Tavern Keeper's death]
 @else
-  Dock Worker: [placeholder — before]
+  @if cargo_ledger_checked and !cargo_worker_heard
+    @call harbor/cargo_worker
+  @elif cargo_tell_worker and !cargo_worker_told
+    @call harbor/cargo_warning
+  @elif cargo_worker_told
+    Dock Worker: Take the warning to the Keeper.
+  @if journal:collect_debt and !journal:find_captain and !done:find_captain
+    Dock Worker: Harbourmaster.
+    * The ledger says you owe two guldens for the Zwaluw.
+      Dock Worker: _I_ owe? I carried the man's stockfish, that's all I did.
+      Dock Worker: It's Captain Vos who owes you. He's been sitting in the Inn since they tied up.
+      $set inn_known
+      $journal find_captain
+  @elif journal:collect_debt
+    Dock Worker: Captain Vos. The Inn. I'm not paying for his fish.
+  @elif !cargo_worker_heard
+    Dock Worker: [placeholder — before]
+  @elif !cargo_worker_told
+    Dock Worker: Still no column in your ledger for “not cargo,” I suppose.

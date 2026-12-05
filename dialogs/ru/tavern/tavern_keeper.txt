@@ -1,7 +1,9 @@
 # Он есть в таверне только до своей смерти (TavernKeeper: HideIf = "tavern_keeper_dead").
-# Саму смерть пишете вы: где-нибудь "$set tavern_keeper_dead" запускает второй акт.
 # Кружка пива стоила около стювера (20 стюверов в гульдене); с порта он берёт два.
 @show tavern_keeper
+@if cargo_warn_ready and !tavern_keeper_dead
+  @call tavern/cargo_warning
+  @end
 @if keeper_at_counter
   Трактирщик: Ещё кружечку, начальник? Цена та же.
 @else

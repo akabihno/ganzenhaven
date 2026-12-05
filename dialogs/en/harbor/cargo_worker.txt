@@ -1,0 +1,10 @@
+Harbourmaster: The Zwaluw's ledger lists stockfish, but this slip names the Tavern Keeper.
+Dock Worker: Forty bundles of fish. I counted them twice; they smelt the same both times.
+Dock Worker: There was a small unmarked bundle too. I carried it to the tavern.
+Harbourmaster: Why isn't it in the ledger?
+Dock Worker: Vos said it was “not cargo.” Apparently that makes it lighter.
+Dock Worker: He's at the Inn. Ask him what sort of thing doesn't count as a thing.
+$set cargo_worker_heard
+$set inn_known
+$journal done cargo_ask_worker
+$journal cargo_ask_vos

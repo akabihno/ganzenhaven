@@ -1,0 +1,11 @@
+@if !cargo_started
+  The seagull gives a thoughtful shudder and produces a damp slip of paper.
+  Seagull: It was in the fish. I thought you might prefer it back.
+  The delivery slip bears the names Zwaluw and the Tavern Keeper. The rest has not survived the fish.
+  Harbourmaster: A delivery to the tavern? I don't remember entering one.
+  Seagull: Perhaps the fish was in charge of the paperwork.
+  $set cargo_started
+  $journal unwritten_cargo
+  $journal cargo_check_ledger
+@else
+  Seagull: I have no more paperwork. I checked.

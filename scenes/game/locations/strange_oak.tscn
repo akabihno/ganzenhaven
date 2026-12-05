@@ -62,3 +62,15 @@ offset_bottom = 850
 script = ExtResource("3_hot")
 LabelKey = "hs_stones"
 Dialogue = "strange_oak/stones"
+
+[node name="HerbWoman" type="Control" parent="."]
+offset_left = 1230
+offset_top = 390
+offset_right = 1490
+offset_bottom = 950
+script = ExtResource("2_spot")
+CharacterId = "herb_woman"
+Dialogue = "strange_oak/herb_woman"
+Height = 560.0
+Shadow = true
+ShowIf = "cargo_vos_heard and !cargo_note_found and !tavern_keeper_dead"

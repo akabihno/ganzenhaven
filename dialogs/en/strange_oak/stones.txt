@@ -1,2 +1,20 @@
-# PLACEHOLDER — replace with your dialogue.
-[placeholder] A ring of old stones around the tree.
+@if cargo_oak_heard and !cargo_note_found and !tavern_keeper_dead
+  A torn red ribbon, like the one Vos described, has caught beneath a stone. Wedged beside it is a folded note.
+  \“When the bell rings, do not let him answer.”
+  There is no signature and no indication of which bell. You take the ribbon and the note.
+  * Tell the Dock Worker what you found.  @leave
+    You'll show him the evidence before warning the Keeper.
+    $set cargo_note_found
+    $journal done cargo_stones
+    $set cargo_tell_worker
+    $journal cargo_report_worker
+  * Keep it private and record it in the ledger.  @leave
+    You'll write it down yourself before warning the Keeper.
+    $set cargo_note_found
+    $journal done cargo_stones
+    $set cargo_private
+    $journal cargo_record_note
+@elif cargo_note_found
+  The stone is bare now. You still have the note and the torn ribbon.
+@else
+  A ring of old stones around the tree.

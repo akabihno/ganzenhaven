@@ -1,0 +1,15 @@
+@show herb_woman
+@if !cargo_oak_heard
+  Harbourmaster: Vos mentioned a red ribbon on a bundle for the Tavern Keeper.
+  Herb Woman: He comes here sometimes. I've seen him leave an offering among the stones.
+  Harbourmaster: An offering of what?
+  Herb Woman: If he'd wanted me to know, he wouldn't have waited until my back was turned.
+  Herb Woman: There was a torn red ribbon by that stone, though. Mind where you put your fingers.
+  $set cargo_oak_heard
+  $journal done cargo_oak
+  $journal cargo_stones
+@else
+  Herb Woman: The stone with the torn ribbon, sweetheart. I shouldn't have to point twice.
+* May I ask about the piece of cloth in the bushes?  @if !cloth_allow @leave
+  @call bushes/herb_woman
+* That's all.  @leave

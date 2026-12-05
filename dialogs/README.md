@@ -182,10 +182,9 @@ with the arrows. A hotspot can also have **Opens** `journal` or `inventory`.
 ## The two acts
 
 **`tavern_keeper_dead`** is the one flag the game itself knows: setting it starts the second
-half, and **night falls**. For now it is set by a placeholder option on the tavern's barrels
-(`tavern/barrels.txt`); move that block wherever the death really happens. Right after it
-the **funeral** plays (`@cutscene funeral graveyard`) and the game carries on in the night
-graveyard.
+half, and **night falls**. The Unwritten Cargo quest starts after the seagull is fed, or when
+she is spoken to again in an older save. Warning the Tavern Keeper sets the flag, plays the
+**funeral** (`@cutscene funeral graveyard`) and continues in the night graveyard.
 
 The funeral (`scripts/game/FuneralCutscene.cs`) is four painted shots — the bell tower with
 the bell swinging, the procession up the hill, the coffin lowered into the grave, the
@@ -231,6 +230,7 @@ Fireflies drift about the oak there too, flashing (`FireflyCount`).
 @wait 1.5
 @music tavern        switch the background track (audio/music/<id>.ogg); @music stop
                      (until the next screen change: every location plays its own track)
+@sound funeral_bell  play an effect from audio/sfx/<id>.ogg on the Sfx bus
 @cutscene funeral    play a cutscene, then continue this conversation
 @cutscene funeral graveyard   …and continue it in that location afterwards
 @travel graveyard    end the conversation and go to a location

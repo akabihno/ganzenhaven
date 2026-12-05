@@ -1,0 +1,10 @@
+Harbourmaster: The Dock Worker carried an unmarked bundle to the tavern.
+Captain Vos: He would remember the one thing he wasn't supposed to count.
+Harbourmaster: He says you called it “not cargo.”
+Captain Vos: The Tavern Keeper asked for it. It came aboard at an earlier stop, and I brought it here. That's all.
+Harbourmaster: What was inside?
+Captain Vos: I didn't open it. There was a red ribbon tied around it, like the ones on that tree outside town.
+Captain Vos: Now, if you want to charge me for a ribbon, you'll have to find a column for it.
+$set cargo_vos_heard
+$journal done cargo_ask_vos
+$journal cargo_oak

@@ -1,0 +1,26 @@
+Harbourmaster: I found a torn ribbon at the oak. There was a note beneath a stone.
+Harbourmaster: “When the bell rings, do not let him answer.”
+@if cargo_worker_told
+  Harbourmaster: I showed it to the Dock Worker. He knows.
+  Tavern Keeper: Good. Someone else should know.
+@else
+  Harbourmaster: I recorded it in the ledger. I haven't told anyone else.
+  Tavern Keeper: Good. At least it won't be lost.
+The Tavern Keeper looks at the note. For once, he does not smile.
+Tavern Keeper: I know this. I thought I had more time.
+Tavern Keeper: Listen. The bundle was for—
+@sound funeral_bell
+A bell sounds somewhere through the fog. The Keeper lifts his head before you can stop him.
+Tavern Keeper: Yes?
+@if keeper_at_counter
+  His face softens, bewildered. He reaches for the counter, as if to steady himself.
+@else
+  His face softens, bewildered. He reaches for the edge of the table, as if to steady himself.
+Tavern Keeper: I didn't mean to—
+He falls silent. You catch him before he reaches the floor, but he is already dead.
+No one can say what killed him. By the time someone fetches the priest, night has fallen on Ganzenhaven.
+$journal done cargo_warn_keeper
+$journal done unwritten_cargo
+$set tavern_keeper_dead
+@cutscene funeral graveyard
+$set funeral_seen

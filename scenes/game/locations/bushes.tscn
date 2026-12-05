@@ -64,3 +64,4 @@ script = ExtResource("2_spot")
 CharacterId = "herb_woman"
 Dialogue = "bushes/herb_woman"
 Height = 560.0
+HideIf = "cargo_vos_heard and !cargo_note_found and !tavern_keeper_dead"

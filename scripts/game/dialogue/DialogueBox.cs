@@ -33,6 +33,7 @@ public partial class DialogueBox : CanvasLayer
 	private Action<string, string[]> _onGameCommand;
 	private string _lineExpressionId = "";   // whose sprite a "Name [expression]:" line changed
 	private AudioStreamPlayer _voice;
+	private AudioStreamPlayer _sound;
 	private string _lineVoice = "";     // the recording for the line on screen
 
 	public override void _Ready()
@@ -42,6 +43,8 @@ public partial class DialogueBox : CanvasLayer
 		_voice = new AudioStreamPlayer { Bus = "Voice" };
 		_voice.Finished += () => Game.Instance.Music.Duck(false);
 		AddChild(_voice);
+		_sound = new AudioStreamPlayer { Bus = "Sfx" };
+		AddChild(_sound);
 		Settings.Changed += OnSettingsChanged;
 		Hide();
 	}
@@ -156,8 +159,18 @@ public partial class DialogueBox : CanvasLayer
 				Game.Instance.Music.Play(Arg(0));
 				break;
 			case "sound":
-				GD.Print($"[dialogue] sound {cmd.Rest} (sound effects not wired up yet)");
+			{
+				string path = $"res://audio/sfx/{Arg(0)}.ogg";
+				if (string.IsNullOrEmpty(Arg(0)) || !ResourceLoader.Exists(path))
+					GD.PushWarning($"{cmd.Path}:{cmd.Line}: sound effect not found: {path}");
+				else
+				{
+					using var stream = GD.Load<AudioStream>(path);
+					_sound.Stream = stream;
+					_sound.Play();
+				}
 				break;
+			}
 			default:
 				GD.PushWarning($"{cmd.Path}:{cmd.Line}: unknown command @{cmd.Name}");
 				break;
@@ -256,12 +269,15 @@ public partial class DialogueBox : CanvasLayer
 		ReleaseAudio();
 	}
 
-	/// <summary>Stops the voice and lets go of its stream (before quitting).</summary>
+	/// <summary>Stops dialogue audio and lets go of its streams (before quitting).</summary>
 	public void ReleaseAudio()
 	{
 		_voice?.Stop();
 		if (_voice != null)
 			_voice.Stream = null;
+		_sound?.Stop();
+		if (_sound != null)
+			_sound.Stream = null;
 	}
 
 	private void StopVoice()

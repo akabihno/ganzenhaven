@@ -1,0 +1,5 @@
+\The Zwaluw brought forty bundles of stockfish. There is no delivery to the Tavern Keeper.
+The slip is damp, but both names are perfectly legible. The Dock Worker carried the fish; perhaps he remembers the rest.
+$set cargo_ledger_checked
+$journal done cargo_check_ledger
+$journal cargo_ask_worker
